@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TravelExperts.Repository/TravelExperts.Repository.csproj" />
+  <Project Path="TravelExperts/TravelExperts.csproj" />
+</Solution>

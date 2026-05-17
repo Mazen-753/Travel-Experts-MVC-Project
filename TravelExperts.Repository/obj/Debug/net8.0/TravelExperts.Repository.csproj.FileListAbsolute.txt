@@ -1,0 +1,12 @@
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\bin\Debug\net8.0\TravelExperts.Repository.deps.json
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\bin\Debug\net8.0\TravelExperts.Repository.dll
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\bin\Debug\net8.0\TravelExperts.Repository.pdb
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\obj\Debug\net8.0\TravelExperts.Repository.csproj.AssemblyReference.cache
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\obj\Debug\net8.0\TravelExperts.Repository.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\obj\Debug\net8.0\TravelExperts.Repository.AssemblyInfoInputs.cache
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\obj\Debug\net8.0\TravelExperts.Repository.AssemblyInfo.cs
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\obj\Debug\net8.0\TravelExperts.Repository.csproj.CoreCompileInputs.cache
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\obj\Debug\net8.0\TravelExperts.Repository.dll
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\obj\Debug\net8.0\refint\TravelExperts.Repository.dll
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\obj\Debug\net8.0\TravelExperts.Repository.pdb
+C:\Users\ELERAKI\Desktop\TravelExperts\TravelExperts.Repository\obj\Debug\net8.0\ref\TravelExperts.Repository.dll

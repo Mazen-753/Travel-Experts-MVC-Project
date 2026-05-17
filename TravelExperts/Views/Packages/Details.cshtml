@@ -1,0 +1,313 @@
+@model TravelExperts.Repository.Domain.Packages
+
+@{
+    ViewData["Title"] = "Package Details";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: #060a0d;
+        font-family: 'DM Sans', sans-serif;
+        color: #e2e8f0;
+        min-height: 100vh;
+    }
+
+    .pkg-hero {
+        position: relative;
+        min-height: 280px;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 64px 52px;
+        overflow: hidden;
+    }
+
+        .pkg-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('/images/pak.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(.35);
+            z-index: 0;
+        }
+
+        .pkg-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(6,10,13,.1), rgba(6,10,13,.92));
+            z-index: 1;
+        }
+
+    .pkg-hero-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .pkg-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .pkg-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.08;
+        margin-bottom: 6px;
+    }
+
+        .pkg-hero-title span {
+            color: #d4af37;
+        }
+
+    .pkg-hero-sub {
+        font-size: 14px;
+        color: rgba(255,255,255,.4);
+        font-weight: 300;
+    }
+
+    .gold-divider {
+        height: 1px;
+        background: linear-gradient(to right, transparent, rgba(212,175,55,.35), transparent);
+        margin: 0 64px;
+    }
+
+    .details-section {
+        background: #060a0d;
+        padding: 60px 24px 80px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .details-card {
+        background: #0b1117;
+        border: 1px solid rgba(212,175,55,.14);
+        border-radius: 18px;
+        padding: 48px 52px;
+        width: 100%;
+        max-width: 620px;
+        box-shadow: 0 32px 80px rgba(0,0,0,.5);
+    }
+
+    .details-card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #f0ece4;
+        text-align: center;
+        margin-bottom: 6px;
+    }
+
+    .details-card-sub {
+        font-size: 13px;
+        color: rgba(226,232,240,.35);
+        text-align: center;
+        margin-bottom: 36px;
+        font-weight: 300;
+        letter-spacing: .5px;
+    }
+
+    /* Detail rows */
+    .detail-row {
+        display: flex;
+        align-items: flex-start;
+        background: rgba(255,255,255,.02);
+        border: 1px solid rgba(255,255,255,.06);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        gap: 20px;
+        transition: border-color .25s, background .25s;
+    }
+
+        .detail-row:hover {
+            border-color: rgba(212,175,55,.15);
+            background: rgba(212,175,55,.03);
+        }
+
+    .detail-label {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(212,175,55,.65);
+        min-width: 150px;
+        flex-shrink: 0;
+        padding-top: 2px;
+    }
+
+    .detail-value {
+        font-size: 14px;
+        color: rgba(226,232,240,.8);
+        font-weight: 300;
+        line-height: 1.5;
+    }
+
+        .detail-value.price {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+    /* Action buttons */
+    .actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 32px;
+    }
+
+    .btn-edit {
+        flex: 1;
+        background: linear-gradient(135deg, #d4af37 0%, #b8942e 100%);
+        color: #060a0d;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 14px;
+        border-radius: 10px;
+        text-decoration: none;
+        text-align: center;
+        transition: all .3s;
+        font-family: 'DM Sans', sans-serif;
+        display: block;
+    }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(212,175,55,.28);
+            color: #060a0d;
+        }
+
+    .btn-delete-link {
+        flex: 1;
+        background: rgba(192,57,43,.1);
+        border: 1px solid rgba(192,57,43,.3);
+        color: rgba(255,150,150,.8);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 14px;
+        border-radius: 10px;
+        text-decoration: none;
+        text-align: center;
+        transition: all .3s;
+        font-family: 'DM Sans', sans-serif;
+        display: block;
+    }
+
+        .btn-delete-link:hover {
+            background: rgba(192,57,43,.2);
+            border-color: rgba(192,57,43,.6);
+            color: #ff9090;
+            transform: translateY(-2px);
+        }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+        color: rgba(212,175,55,.6);
+        text-decoration: none;
+        letter-spacing: 1px;
+        transition: color .25s;
+    }
+
+        .back-link:hover {
+            color: #d4af37;
+        }
+
+    @@media (max-width: 768px) {
+        .pkg-hero {
+            padding: 0 24px 40px;
+        }
+
+        .gold-divider {
+            margin: 0 24px;
+        }
+
+        .details-card {
+            padding: 28px 20px;
+        }
+
+        .detail-label {
+            min-width: 110px;
+        }
+
+        .actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="pkg-hero">
+    <div class="pkg-hero-text">
+        <span class="pkg-eyebrow">✦ Package Overview</span>
+        <h1 class="pkg-hero-title"><span>@Model.PkgName</span></h1>
+        <p class="pkg-hero-sub">Full package information and management</p>
+    </div>
+</div>
+<div class="gold-divider"></div>
+
+<div class="details-section">
+    <div class="details-card">
+        <h2 class="details-card-title">Package Details</h2>
+        <p class="details-card-sub">Complete information for this travel package</p>
+
+        <div class="detail-row">
+            <span class="detail-label">Package Name</span>
+            <span class="detail-value">@Model.PkgName</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Start Date</span>
+            <span class="detail-value">@Model.PkgStartDate?.ToString("MMMM dd, yyyy")</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">End Date</span>
+            <span class="detail-value">@Model.PkgEndDate?.ToString("MMMM dd, yyyy")</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Description</span>
+            <span class="detail-value">@Model.PkgDesc</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Base Price</span>
+            <span class="detail-value price">@Model.PkgBasePrice.ToString("C")</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Agency Commission</span>
+            <span class="detail-value price">@Model.PkgAgencyCommission?.ToString("C")</span>
+        </div>
+
+        <div class="actions">
+            <a asp-action="Edit" asp-route-id="@Model.PackageId" class="btn-edit">Edit Package →</a>
+            <a asp-action="Delete" asp-route-id="@Model.PackageId" class="btn-delete-link">Delete</a>
+        </div>
+
+        <a asp-action="Index" class="back-link">← Back to Packages</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

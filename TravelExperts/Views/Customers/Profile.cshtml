@@ -1,0 +1,395 @@
+﻿@using Microsoft.AspNetCore.Http
+@using TravelExperts.Repository.Domain
+@model TravelExperts.Repository.Domain.Customers
+
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<style>
+    /* ════ HERO ════ */
+    .auth-hero {
+        position: relative;
+        min-height: 260px;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 64px 48px;
+        overflow: hidden;
+    }
+
+        .auth-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('/images/pro.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4);
+            z-index: 0;
+        }
+
+        .auth-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(6,10,13,0.2), rgba(6,10,13,0.88));
+            z-index: 1;
+        }
+
+    .auth-hero-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .auth-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .auth-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.2rem, 4vw, 3.5rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+        margin-bottom: 8px;
+    }
+
+        .auth-title span {
+            color: #d4af37;
+        }
+
+    .auth-sub {
+        font-size: 14px;
+        color: rgba(255,255,255,0.5);
+        font-weight: 300;
+    }
+
+    .gold-divider {
+        height: 1px;
+        background: linear-gradient(to right, transparent, rgba(212,175,55,0.35), transparent);
+        margin: 0 64px;
+    }
+
+    /* ════ PROFILE SECTION ════ */
+    .profile-section {
+        background: #060a0d;
+        padding: 64px;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 32px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* Avatar card */
+    .avatar-card {
+        background: #0b1117;
+        border: 1px solid rgba(212,175,55,0.12);
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 32px 20px 28px;
+        gap: 16px;
+        height: fit-content;
+        position: sticky;
+        top: 90px;
+    }
+
+    .avatar-wrap {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid rgba(212,175,55,0.35);
+        box-shadow: 0 0 24px rgba(212,175,55,0.15);
+    }
+
+        .avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    .avatar-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #f0ece4;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    .avatar-email {
+        font-size: 12px;
+        color: rgba(226,232,240,0.35);
+        font-weight: 300;
+        text-align: center;
+    }
+
+    .avatar-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(212,175,55,0.1);
+    }
+
+    .btn-profile {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 11px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all 0.3s;
+        border: 1px solid;
+        cursor: pointer;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-profile-back {
+        border-color: rgba(255,255,255,0.1);
+        color: rgba(226,232,240,0.5);
+        background: transparent;
+    }
+
+        .btn-profile-back:hover {
+            border-color: rgba(255,255,255,0.2);
+            color: rgba(226,232,240,0.8);
+            background: rgba(255,255,255,0.04);
+        }
+
+    .btn-profile-edit {
+        background: linear-gradient(135deg, #d4af37 0%, #b8942e 100%);
+        border-color: transparent;
+        color: #060a0d;
+    }
+
+        .btn-profile-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(212,175,55,0.28);
+            color: #060a0d;
+        }
+
+    /* Info card */
+    .info-card {
+        background: #0b1117;
+        border: 1px solid rgba(212,175,55,0.12);
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .info-card-header {
+        padding: 24px 32px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .info-card-header-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #d4af37;
+        flex-shrink: 0;
+    }
+
+    .info-card-header-title {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(212,175,55,0.7);
+    }
+
+    /* Fields */
+    .info-group {
+        padding: 0 32px;
+    }
+
+    .info-group-title {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(212,175,55,0.4);
+        padding: 24px 0 14px;
+        border-bottom: 1px solid rgba(212,175,55,0.07);
+        margin-bottom: 0;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        gap: 16px;
+    }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+    .info-key {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(226,232,240,0.3);
+        min-width: 160px;
+        flex-shrink: 0;
+        padding-top: 2px;
+    }
+
+    .info-val {
+        font-size: 14px;
+        color: #e2e8f0;
+        font-weight: 300;
+        line-height: 1.5;
+    }
+
+    .info-val-empty {
+        color: rgba(226,232,240,0.2);
+        font-style: italic;
+    }
+
+    @@media (max-width: 768px) {
+        .auth-hero {
+            padding: 0 24px 40px;
+        }
+
+        .gold-divider {
+            margin: 0 24px;
+        }
+
+        .profile-section {
+            padding: 40px 24px 60px;
+        }
+
+        .profile-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .avatar-card {
+            position: static;
+        }
+
+        .info-key {
+            min-width: 120px;
+        }
+
+        .info-card-header, .info-group {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    }
+</style>
+
+<!-- ══ HERO ══ -->
+<div class="auth-hero">
+    <div class="auth-hero-text">
+        <span class="auth-eyebrow">✦ Members Area</span>
+        <h1 class="auth-title">Your <span>Profile</span></h1>
+        <p class="auth-sub">Manage your account and travel history</p>
+    </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- ══ PROFILE ══ -->
+<div class="profile-section">
+    <div class="profile-grid">
+
+        <!-- Avatar sidebar -->
+        <div class="avatar-card">
+            <div class="avatar-wrap">
+                <img src="~/images/user.png" alt="Profile Photo">
+            </div>
+            <div>
+                <p class="avatar-name">@Model.CustFirstName @Model.CustLastName</p>
+                <p class="avatar-email">@Model.CustEmail</p>
+            </div>
+            <div class="avatar-divider"></div>
+            <a asp-controller="Customers" asp-action="CustomerHistory" class="btn-profile btn-profile-back">
+                ← Booking History
+            </a>
+            <a asp-controller="Customers" asp-action="Edit" asp-route-id="@Model.CustomerId" class="btn-profile btn-profile-edit">
+                Edit Profile
+            </a>
+        </div>
+
+        <!-- Info card -->
+        <div class="info-card">
+            <div class="info-card-header">
+                <div class="info-card-header-dot"></div>
+                <span class="info-card-header-title">Account Details</span>
+            </div>
+
+            <div class="info-group">
+                <p class="info-group-title">Personal</p>
+
+                <div class="info-row">
+                    <span class="info-key">First Name</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustFirstName))</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Last Name</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustLastName))</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Email</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustEmail))</span>
+                </div>
+
+                <p class="info-group-title">Address</p>
+                <div class="info-row">
+                    <span class="info-key">Street</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustAddress))</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">City</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustCity))</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Governorate</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustProv))</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Postal Code</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustPostal))</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Country</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustCountry))</span>
+                </div>
+
+                <p class="info-group-title">Contact</p>
+                <div class="info-row">
+                    <span class="info-key">Home Phone</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustHomePhone))</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Business Phone</span>
+                    <span class="info-val">@(Html.DisplayFor(m => m.CustBusPhone))</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

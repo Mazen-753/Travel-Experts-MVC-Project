@@ -1,0 +1,256 @@
+﻿@model TravelExperts.Repository.Domain.Agents
+@{
+    ViewData["Title"] = "Agent Details";
+}
+
+<style>
+    .agent-hero::before {
+        background-image: url('/images/pak.png');
+    }
+
+    .agent-hero {
+        position: relative;
+        min-height: 220px;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 64px 40px;
+        overflow: hidden;
+    }
+
+        .agent-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(.4);
+            z-index: 0;
+        }
+
+        .agent-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,rgba(6,10,13,.15),rgba(6,10,13,.9));
+            z-index: 1;
+        }
+
+    .agent-hero-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .agent-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .agent-hero-title {
+        font-family: 'Playfair Display',serif;
+        font-size: clamp(2rem,4vw,3rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+    }
+
+        .agent-hero-title span {
+            color: #d4af37;
+        }
+
+    .gold-divider {
+        height: 1px;
+        background: linear-gradient(to right,transparent,rgba(212,175,55,.35),transparent);
+        margin: 0 64px;
+    }
+
+    .agent-section {
+        background: #060a0d;
+        padding: 60px 24px 80px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .agent-card {
+        background: #0b1117;
+        border: 1px solid rgba(212,175,55,.14);
+        border-radius: 18px;
+        padding: 44px 48px;
+        width: 100%;
+        max-width: 560px;
+        box-shadow: 0 32px 80px rgba(0,0,0,.5);
+    }
+
+    .agent-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(212,175,55,.1);
+        border: 1px solid rgba(212,175,55,.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+    }
+
+        .agent-avatar svg {
+            stroke: #d4af37;
+            width: 26px;
+            height: 26px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .agent-card-title {
+        font-family: 'Playfair Display',serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #f0ece4;
+        text-align: center;
+        margin-bottom: 4px;
+    }
+
+    .agent-card-sub {
+        font-size: 13px;
+        color: rgba(226,232,240,.35);
+        text-align: center;
+        margin-bottom: 32px;
+        font-weight: 300;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(255,255,255,.04);
+        gap: 16px;
+    }
+
+        .info-row:last-of-type {
+            border-bottom: none;
+        }
+
+    .info-key {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(226,232,240,.28);
+        min-width: 150px;
+        flex-shrink: 0;
+        padding-top: 2px;
+    }
+
+    .info-val {
+        font-size: 14px;
+        color: #e2e8f0;
+        font-weight: 300;
+    }
+
+    .detail-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .btn-edit {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg,#d4af37 0%,#b8942e 100%);
+        color: #060a0d;
+        font-size: 13.5px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 13px;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all .3s;
+        font-family: 'DM Sans',sans-serif;
+    }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(212,175,55,.28);
+            color: #060a0d;
+        }
+
+    .btn-back {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,.1);
+        color: rgba(226,232,240,.5);
+        font-size: 13.5px;
+        font-weight: 400;
+        padding: 13px;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all .3s;
+        font-family: 'DM Sans',sans-serif;
+    }
+
+        .btn-back:hover {
+            border-color: rgba(255,255,255,.2);
+            color: rgba(226,232,240,.8);
+        }
+
+    @@media(max-width:768px) {
+        .agent-hero {
+            padding: 0 24px 36px;
+        }
+
+        .gold-divider {
+            margin: 0 24px;
+        }
+
+        .agent-card {
+            padding: 28px 20px;
+        }
+
+        .detail-actions {
+            flex-direction: column;
+        }
+
+        .info-key {
+            min-width: 110px;
+        }
+    }
+</style>
+
+<div class="agent-hero">
+    <div class="agent-hero-text">
+        <span class="agent-eyebrow">✦ Agent Profile</span>
+        <h1 class="agent-hero-title">Agent <span>Details</span></h1>
+    </div>
+</div>
+<div class="gold-divider"></div>
+
+<div class="agent-section">
+    <div class="agent-card">
+        <div class="agent-avatar">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <p class="agent-card-sub">@Model.AgtPosition</p>
+
+        <div class="info-row"><span class="info-key">First Name</span><span class="info-val">@Html.DisplayFor(m => m.AgtFirstName)</span></div>
+        <div class="info-row"><span class="info-key">Last Name</span><span class="info-val">@Html.DisplayFor(m => m.AgtLastName)</span></div>
+        <div class="info-row"><span class="info-key">Phone</span><span class="info-val">@Html.DisplayFor(m => m.AgtBusPhone)</span></div>
+        <div class="info-row"><span class="info-key">Email</span><span class="info-val">@Html.DisplayFor(m => m.AgtEmail)</span></div>
+        <div class="info-row"><span class="info-key">Position</span><span class="info-val">@Html.DisplayFor(m => m.AgtPosition)</span></div>
+
+        <div class="detail-actions">
+            <a asp-action="Edit" asp-route-id="@Model.AgentId" class="btn-edit">Edit Agent</a>
+            <a asp-action="Index" class="btn-back">← Back to List</a>
+        </div>
+    </div>
+</div>

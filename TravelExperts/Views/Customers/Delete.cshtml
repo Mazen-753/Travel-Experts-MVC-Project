@@ -1,0 +1,254 @@
+﻿@model TravelExperts.Repository.Domain.Customers
+@{
+    ViewData["Title"] = "Delete Customer";
+}
+
+<style>
+    .pg-hero {
+        position: relative;
+        min-height: 200px;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 64px 40px;
+        overflow: hidden;
+    }
+
+        .pg-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('/images/cus.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(.35);
+            z-index: 0;
+        }
+
+        .pg-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,rgba(6,10,13,.15),rgba(6,10,13,.93));
+            z-index: 1;
+        }
+
+    .pg-hero-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .pg-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #e07070;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .pg-title {
+        font-family: 'Playfair Display',serif;
+        font-size: clamp(2rem,4vw,3rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+    }
+
+        .pg-title span {
+            color: #e07070;
+        }
+
+    .gold-divider {
+        height: 1px;
+        background: linear-gradient(to right,transparent,rgba(192,57,43,.3),transparent);
+        margin: 0 64px;
+    }
+
+    .pg-body {
+        background: #060a0d;
+        padding: 60px 24px 80px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .dark-card {
+        background: #0b1117;
+        border: 1px solid rgba(192,57,43,.2);
+        border-radius: 18px;
+        overflow: hidden;
+        width: 100%;
+        max-width: 580px;
+        box-shadow: 0 32px 80px rgba(0,0,0,.5);
+    }
+
+    .card-header-bar {
+        padding: 22px 32px;
+        border-bottom: 1px solid rgba(255,255,255,.05);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .card-header-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #e07070;
+        flex-shrink: 0;
+    }
+
+    .card-header-title {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(224,112,112,.7);
+    }
+
+    .card-warn {
+        font-size: 13px;
+        color: rgba(255,140,140,.5);
+        text-align: center;
+        padding: 20px 32px 0;
+        font-weight: 300;
+    }
+
+    .card-body {
+        padding: 8px 32px 32px;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255,255,255,.04);
+        gap: 16px;
+    }
+
+        .info-row:last-of-type {
+            border-bottom: none;
+        }
+
+    .info-key {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(226,232,240,.28);
+        min-width: 140px;
+        flex-shrink: 0;
+        padding-top: 2px;
+    }
+
+    .info-val {
+        font-size: 14px;
+        color: #e2e8f0;
+        font-weight: 300;
+    }
+
+    .del-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .btn-red {
+        flex: 1;
+        background: linear-gradient(135deg,#c0392b,#922b21);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 13px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: all .3s;
+        font-family: 'DM Sans',sans-serif;
+    }
+
+        .btn-red:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(192,57,43,.35);
+        }
+
+    .btn-cancel {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,.1);
+        color: rgba(226,232,240,.5);
+        font-size: 14px;
+        font-weight: 400;
+        padding: 13px;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all .3s;
+        font-family: 'DM Sans',sans-serif;
+    }
+
+        .btn-cancel:hover {
+            border-color: rgba(255,255,255,.2);
+            color: rgba(226,232,240,.8);
+        }
+
+    @@media(max-width:768px) {
+        .pg-hero {
+            padding: 0 24px 36px;
+        }
+
+        .gold-divider {
+            margin: 0 24px;
+        }
+
+        .card-body, .card-header-bar, .card-warn {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .del-actions {
+            flex-direction: column;
+        }
+
+        .info-key {
+            min-width: 110px;
+        }
+    }
+</style>
+
+<div class="pg-hero">
+    <div class="pg-hero-text">
+        <span class="pg-eyebrow">⚠ Irreversible Action</span>
+        <h1 class="pg-title">Delete <span>Customer</span></h1>
+    </div>
+</div>
+<div class="gold-divider"></div>
+
+<div class="pg-body">
+    <div class="dark-card">
+        <div class="card-header-bar">
+            <div class="card-header-dot"></div>
+            <span class="card-header-title">Confirm Deletion</span>
+        </div>
+        <p class="card-warn">This action is permanent and cannot be undone. All data for this customer will be removed.</p>
+        <div class="card-body">
+            <div class="info-row"><span class="info-key">First Name</span><span class="info-val">@Html.DisplayFor(m => m.CustFirstName)</span></div>
+            <div class="info-row"><span class="info-key">Last Name</span><span class="info-val">@Html.DisplayFor(m => m.CustLastName)</span></div>
+            <div class="info-row"><span class="info-key">Email</span><span class="info-val">@Html.DisplayFor(m => m.CustEmail)</span></div>
+            <div class="info-row"><span class="info-key">City</span><span class="info-val">@Html.DisplayFor(m => m.CustCity)</span></div>
+            <div class="info-row"><span class="info-key">Country</span><span class="info-val">@Html.DisplayFor(m => m.CustCountry)</span></div>
+            <div class="info-row"><span class="info-key">Username</span><span class="info-val">@Html.DisplayFor(m => m.Username)</span></div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="CustomerId" />
+                <div class="del-actions">
+                    <button type="submit" class="btn-red">Yes, Delete</button>
+                    <a asp-action="Index" class="btn-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

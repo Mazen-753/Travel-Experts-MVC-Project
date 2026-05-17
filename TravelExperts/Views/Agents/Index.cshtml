@@ -1,0 +1,466 @@
+﻿@model IEnumerable<TravelExperts.Repository.Domain.Agents>
+
+@{
+    ViewData["Title"] = "Contact";
+    var isAdmin = Context.Session.GetString("IsAdmin") == "true";
+}
+
+<style>
+    .agent-hero::before {
+        background-image: url('/images/con.png');
+    }
+
+    /* ── HERO ── */
+    .agent-hero {
+        position: relative;
+        min-height: 280px;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 64px 48px;
+        overflow: hidden;
+    }
+
+        .agent-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.42);
+            z-index: 0;
+        }
+
+        .agent-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,rgba(6,10,13,.15),rgba(6,10,13,.9));
+            z-index: 1;
+        }
+
+    .agent-hero-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .agent-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .agent-hero-title {
+        font-family: 'Playfair Display',serif;
+        font-size: clamp(2.2rem,4vw,3.5rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+        margin-bottom: 8px;
+    }
+
+        .agent-hero-title span {
+            color: #d4af37;
+        }
+
+    .agent-hero-sub {
+        font-size: 14px;
+        color: rgba(255,255,255,.5);
+        font-weight: 300;
+    }
+
+    .gold-divider {
+        height: 1px;
+        background: linear-gradient(to right,transparent,rgba(212,175,55,.35),transparent);
+        margin: 0 64px;
+    }
+
+    /* ── PAGE BODY ── */
+    .contact-body {
+        background: #060a0d;
+        padding: 72px 64px 80px;
+    }
+
+    /* Section titles */
+    .sec-eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 8px;
+    }
+
+    .sec-title {
+        font-family: 'Playfair Display',serif;
+        font-size: clamp(1.6rem,3vw,2.4rem);
+        font-weight: 700;
+        color: #f0ece4;
+        line-height: 1.15;
+        margin-bottom: 40px;
+    }
+
+    /* Office cards */
+    .offices-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+        gap: 24px;
+        margin-bottom: 72px;
+    }
+
+    .office-card {
+        background: #0b1117;
+        border: 1px solid rgba(255,255,255,.06);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform .4s cubic-bezier(.25,.46,.45,.94),border-color .4s,box-shadow .4s;
+        position: relative;
+    }
+
+        .office-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212,175,55,.28);
+            box-shadow: 0 24px 56px rgba(0,0,0,.55);
+        }
+
+    .office-img {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+    }
+
+        .office-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(.7);
+            transition: transform .6s,filter .4s;
+        }
+
+    .office-card:hover .office-img img {
+        transform: scale(1.07);
+        filter: brightness(.85);
+    }
+
+    .office-img::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 55%;
+        background: linear-gradient(to top,#0b1117,transparent);
+    }
+
+    .office-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: rgba(6,10,13,.8);
+        border: 1px solid rgba(212,175,55,.4);
+        color: #d4af37;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 40px;
+        backdrop-filter: blur(8px);
+        z-index: 2;
+    }
+
+    .office-body {
+        padding: 20px 22px 24px;
+    }
+
+    .office-city {
+        font-family: 'Playfair Display',serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #f0ece4;
+        margin-bottom: 6px;
+    }
+
+    .office-addr {
+        font-size: 13px;
+        color: rgba(226,232,240,.42);
+        font-weight: 300;
+        line-height: 1.65;
+        margin-bottom: 14px;
+    }
+
+    .office-detail {
+        font-size: 12.5px;
+        color: rgba(226,232,240,.38);
+        font-weight: 300;
+        margin-bottom: 4px;
+    }
+
+        .office-detail span {
+            color: rgba(212,175,55,.7);
+        }
+
+    /* Agents grid */
+    .agents-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 32px;
+    }
+
+    .agents-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+        gap: 20px;
+    }
+
+    .agt-card {
+        background: #0b1117;
+        border: 1px solid rgba(255,255,255,.06);
+        border-radius: 14px;
+        padding: 24px 20px;
+        text-align: center;
+        transition: transform .35s,border-color .35s,box-shadow .35s;
+        position: relative;
+    }
+
+        .agt-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212,175,55,.25);
+            box-shadow: 0 20px 48px rgba(0,0,0,.5);
+        }
+
+    .agt-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: rgba(212,175,55,.1);
+        border: 1px solid rgba(212,175,55,.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+    }
+
+        .agt-avatar svg {
+            stroke: #d4af37;
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .agt-name {
+        font-family: 'Playfair Display',serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #f0ece4;
+        margin-bottom: 6px;
+    }
+
+    .agt-info {
+        font-size: 12.5px;
+        color: rgba(226,232,240,.38);
+        font-weight: 300;
+        margin-bottom: 3px;
+    }
+
+    .agt-email {
+        font-size: 12px;
+        color: rgba(212,175,55,.6);
+        text-decoration: none;
+        transition: color .25s;
+    }
+
+        .agt-email:hover {
+            color: #d4af37;
+        }
+
+    .agt-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 16px;
+    }
+
+    .btn-tbl {
+        display: inline-flex;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .5px;
+        padding: 6px 14px;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: all .25s;
+        border: 1px solid;
+    }
+
+    .btn-tbl-edit {
+        border-color: rgba(100,160,255,.3);
+        color: rgba(150,200,255,.8);
+        background: rgba(100,160,255,.06);
+    }
+
+        .btn-tbl-edit:hover {
+            background: rgba(100,160,255,.14);
+            border-color: rgba(100,160,255,.6);
+            color: #90c8ff;
+        }
+
+    .btn-tbl-del {
+        border-color: rgba(255,100,100,.3);
+        color: rgba(255,140,140,.8);
+        background: rgba(255,100,100,.06);
+    }
+
+        .btn-tbl-del:hover {
+            background: rgba(255,100,100,.14);
+            border-color: rgba(255,100,100,.6);
+            color: #ff9090;
+        }
+
+    .btn-add {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(212,175,55,.1);
+        border: 1px solid rgba(212,175,55,.35);
+        color: #d4af37;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        padding: 10px 22px;
+        border-radius: 40px;
+        text-decoration: none;
+        transition: all .3s;
+    }
+
+        .btn-add:hover {
+            background: rgba(212,175,55,.18);
+            border-color: rgba(212,175,55,.7);
+            color: #e8c54a;
+        }
+
+    .contact-divider {
+        height: 1px;
+        background: rgba(212,175,55,.1);
+        margin: 56px 0;
+    }
+
+    .contact-note {
+        font-size: 14px;
+        color: rgba(226,232,240,.35);
+        text-align: center;
+        font-weight: 300;
+        margin-bottom: 40px;
+    }
+
+    @@media(max-width:768px) {
+        .agent-hero {
+            padding: 0 24px 40px;
+        }
+
+        .gold-divider {
+            margin: 0 24px;
+        }
+
+        .contact-body {
+            padding: 48px 24px 60px;
+        }
+
+        .agents-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+    }
+</style>
+
+<!-- ══ HERO ══ -->
+<div class="agent-hero">
+    <div class="agent-hero-text">
+        <span class="agent-eyebrow">✦ We're Here for You</span>
+        <h1 class="agent-hero-title">Contact <span>Our Team</span></h1>
+        <p class="agent-hero-sub">Visit us in person or chat with one of our travel experts</p>
+    </div>
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- ══ BODY ══ -->
+<div class="contact-body">
+
+    <!-- Offices -->
+    <p class="sec-eyebrow">✦ Find Us</p>
+    <h2 class="sec-title">Our Offices</h2>
+
+    <div class="offices-grid">
+        <div class="office-card">
+            <div class="office-img">
+                <img src="~/images/agency1.jpg" alt="Assiut Branch">
+                <span class="office-badge">Assiut</span>
+            </div>
+            <div class="office-body">
+                <p class="office-city">Assiut Branch</p>
+                <p class="office-addr">El Gomhoria Street, Nile Tower, 4th Floor</p>
+                <p class="office-detail"><span>Phone: </span>012 2432 3593</p>
+                <p class="office-detail"><span>Fax: </span>010 5304 3254</p>
+            </div>
+        </div>
+
+        <div class="office-card">
+            <div class="office-img">
+                <img src="~/images/agency2.jpg" alt="Cairo Branch">
+                <span class="office-badge">Cairo</span>
+            </div>
+            <div class="office-body">
+                <p class="office-city">Cairo Branch</p>
+                <p class="office-addr">10 Tahrir Street, Dokki, Giza</p>
+                <p class="office-detail"><span>Phone: </span>010 3521 1285</p>
+                <p class="office-detail"><span>Fax: </span>010 2321 7432</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-divider"></div>
+
+    <!-- Agents -->
+    <div class="agents-header">
+        <div>
+            <p class="sec-eyebrow">✦ Meet the Team</p>
+            <h2 class="sec-title" style="margin-bottom:0;">Our Agents</h2>
+        </div>
+        @if (isAdmin)
+        {
+            <a asp-action="Create" class="btn-add">+ Add New Agent</a>
+        }
+    </div>
+
+    <p class="contact-note">Chat with any of our agents to tailor your perfect travel experience.</p>
+
+    <div class="agents-grid">
+        @foreach (var item in Model)
+        {
+            <div class="agt-card">
+                <div class="agt-avatar">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+                <p class="agt-info">@item.AgtBusPhone</p>
+                <a class="agt-email" href="mailto:@item.AgtEmail">@item.AgtEmail</a>
+
+                @if (isAdmin)
+                {
+                    <div class="agt-actions">
+                        <a asp-action="Edit" asp-route-id="@item.AgentId" class="btn-tbl btn-tbl-edit">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.AgentId" class="btn-tbl btn-tbl-del">Delete</a>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

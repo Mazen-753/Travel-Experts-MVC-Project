@@ -1,0 +1,268 @@
+@model TravelExperts.Repository.Domain.Bookings
+
+@{
+    ViewData["Title"] = "Delete Booking";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: #060a0d;
+        font-family: 'DM Sans', sans-serif;
+        color: #e2e8f0;
+        min-height: 100vh;
+    }
+
+    .bk-hero {
+        position: relative;
+        min-height: 240px;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 64px 48px;
+        overflow: hidden;
+    }
+
+        .bk-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('/images/book.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(.22);
+            z-index: 0;
+        }
+
+        .bk-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(6,10,13,.05), rgba(6,10,13,.95));
+            z-index: 1;
+        }
+
+    .bk-hero-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .bk-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #ff6b6b;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .bk-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.08;
+    }
+
+        .bk-hero-title span {
+            color: #ff6b6b;
+        }
+
+    .red-divider {
+        height: 1px;
+        background: linear-gradient(to right, transparent, rgba(255,107,107,.35), transparent);
+        margin: 0 64px;
+    }
+
+    .form-section {
+        background: #060a0d;
+        padding: 60px 24px 80px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .form-card {
+        background: #0b1117;
+        border: 1px solid rgba(255,107,107,.14);
+        border-radius: 18px;
+        padding: 48px 52px;
+        width: 100%;
+        max-width: 580px;
+        box-shadow: 0 32px 80px rgba(0,0,0,.5);
+    }
+
+    .form-card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #f0ece4;
+        text-align: center;
+        margin-bottom: 6px;
+    }
+
+    .form-card-sub {
+        font-size: 13px;
+        color: rgba(255,150,150,.5);
+        text-align: center;
+        margin-bottom: 36px;
+        font-weight: 300;
+    }
+
+    .detail-row {
+        display: flex;
+        align-items: flex-start;
+        background: rgba(255,255,255,.02);
+        border: 1px solid rgba(255,255,255,.06);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+        gap: 16px;
+    }
+
+    .detail-label {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(212,175,55,.55);
+        min-width: 140px;
+        flex-shrink: 0;
+        padding-top: 2px;
+    }
+
+    .detail-value {
+        font-size: 14px;
+        color: rgba(226,232,240,.8);
+        font-weight: 300;
+    }
+
+    .warning-box {
+        background: rgba(255,107,107,.07);
+        border: 1px solid rgba(255,107,107,.25);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 28px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        color: rgba(255,150,150,.85);
+    }
+
+    .warning-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .btn-delete {
+        width: 100%;
+        background: linear-gradient(135deg, #c0392b 0%, #96281b 100%);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 15px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: all .3s;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(192,57,43,.35);
+        }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+        color: rgba(212,175,55,.6);
+        text-decoration: none;
+        letter-spacing: 1px;
+        transition: color .25s;
+    }
+
+        .back-link:hover {
+            color: #d4af37;
+        }
+
+    @@media (max-width: 768px) {
+        .bk-hero {
+            padding: 0 24px 36px;
+        }
+
+        .red-divider {
+            margin: 0 24px;
+        }
+
+        .form-card {
+            padding: 28px 20px;
+        }
+
+        .detail-label {
+            min-width: 100px;
+        }
+    }
+</style>
+
+<div class="bk-hero">
+    <div class="bk-hero-text">
+        <span class="bk-eyebrow">⚠ Reservations</span>
+        <h1 class="bk-hero-title">Delete <span>Booking</span></h1>
+    </div>
+</div>
+<div class="red-divider"></div>
+
+<div class="form-section">
+    <div class="form-card">
+        <h2 class="form-card-title">Confirm Deletion</h2>
+        <p class="form-card-sub">Review the booking details before permanently deleting</p>
+
+        <div class="detail-row">
+            <span class="detail-label">Booking Date</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.BookingDate)</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Booking No</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.BookingNo)</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Travelers</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.TravelerCount)</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Customer</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.Customer.CustAddress)</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Package</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.Package.PkgName)</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Trip Type</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.TripType.TripTypeId)</span>
+        </div>
+
+        <div class="warning-box">
+            <span class="warning-icon">⚠️</span>
+            <span>This action is permanent and cannot be undone. The booking record will be removed entirely.</span>
+        </div>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="BookingId" />
+            <button type="submit" class="btn-delete">Yes, Delete Booking</button>
+        </form>
+
+        <a asp-action="Index" class="back-link">← Cancel & Back to Bookings</a>
+    </div>
+</div>

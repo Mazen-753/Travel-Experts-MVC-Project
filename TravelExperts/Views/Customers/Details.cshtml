@@ -1,0 +1,262 @@
+﻿
+@model TravelExperts.Repository.Domain.Customers
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<style>
+    .pg-hero {
+        position: relative;
+        min-height: 220px;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 64px 40px;
+        overflow: hidden;
+    }
+
+        .pg-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('/images/cus.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(.4);
+            z-index: 0;
+        }
+
+        .pg-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,rgba(6,10,13,.1),rgba(6,10,13,.92));
+            z-index: 1;
+        }
+
+    .pg-hero-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .pg-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .pg-title {
+        font-family: 'Playfair Display',serif;
+        font-size: clamp(2rem,4vw,3rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+    }
+
+        .pg-title span {
+            color: #d4af37;
+        }
+
+    .gold-divider {
+        height: 1px;
+        background: linear-gradient(to right,transparent,rgba(212,175,55,.35),transparent);
+        margin: 0 64px;
+    }
+
+    .pg-body {
+        background: #060a0d;
+        padding: 60px 24px 80px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .dark-card {
+        background: #0b1117;
+        border: 1px solid rgba(212,175,55,.13);
+        border-radius: 18px;
+        overflow: hidden;
+        width: 100%;
+        max-width: 680px;
+        box-shadow: 0 32px 80px rgba(0,0,0,.5);
+    }
+
+    .card-header-bar {
+        padding: 22px 32px;
+        border-bottom: 1px solid rgba(255,255,255,.05);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .card-header-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #d4af37;
+        flex-shrink: 0;
+    }
+
+    .card-header-title {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(212,175,55,.7);
+    }
+
+    .card-body {
+        padding: 8px 32px 32px;
+    }
+
+    .info-section-label {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(212,175,55,.4);
+        border-bottom: 1px solid rgba(212,175,55,.08);
+        padding: 22px 0 10px;
+        margin-bottom: 0;
+    }
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(255,255,255,.04);
+        gap: 16px;
+    }
+
+        .info-row:last-of-type {
+            border-bottom: none;
+        }
+
+    .info-key {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(226,232,240,.28);
+        min-width: 160px;
+        flex-shrink: 0;
+        padding-top: 2px;
+    }
+
+    .info-val {
+        font-size: 14px;
+        color: #e2e8f0;
+        font-weight: 300;
+    }
+
+    .card-footer-bar {
+        padding: 20px 32px;
+        border-top: 1px solid rgba(255,255,255,.05);
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-gold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(135deg,#d4af37,#b8942e);
+        color: #060a0d;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 11px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all .3s;
+        font-family: 'DM Sans',sans-serif;
+    }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(212,175,55,.28);
+            color: #060a0d;
+        }
+
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,.1);
+        color: rgba(226,232,240,.5);
+        font-size: 13px;
+        padding: 11px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all .3s;
+        font-family: 'DM Sans',sans-serif;
+    }
+
+        .btn-ghost:hover {
+            border-color: rgba(255,255,255,.2);
+            color: rgba(226,232,240,.8);
+        }
+
+    @@media(max-width:768px) {
+        .pg-hero {
+            padding: 0 24px 36px;
+        }
+
+        .gold-divider {
+            margin: 0 24px;
+        }
+
+        .card-body, .card-header-bar, .card-footer-bar {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .info-key {
+            min-width: 120px;
+        }
+    }
+</style>
+
+<div class="pg-hero">
+    <div class="pg-hero-text">
+        <span class="pg-eyebrow">✦ Admin Panel</span>
+        <h1 class="pg-title">Customer <span>Details</span></h1>
+    </div>
+</div>
+<div class="gold-divider"></div>
+
+<div class="pg-body">
+    <div class="dark-card">
+        <div class="card-header-bar">
+            <div class="card-header-dot"></div>
+            <span class="card-header-title">Customer Information</span>
+        </div>
+        <div class="card-body">
+            <p class="info-section-label">Personal</p>
+            <div class="info-row"><span class="info-key">First Name</span><span class="info-val">@Html.DisplayFor(m => m.CustFirstName)</span></div>
+            <div class="info-row"><span class="info-key">Last Name</span><span class="info-val">@Html.DisplayFor(m => m.CustLastName)</span></div>
+            <div class="info-row"><span class="info-key">Email</span><span class="info-val">@Html.DisplayFor(m => m.CustEmail)</span></div>
+            <div class="info-row"><span class="info-key">Username</span><span class="info-val">@Html.DisplayFor(m => m.Username)</span></div>
+
+            <p class="info-section-label">Address</p>
+            <div class="info-row"><span class="info-key">Street</span><span class="info-val">@Html.DisplayFor(m => m.CustAddress)</span></div>
+            <div class="info-row"><span class="info-key">City</span><span class="info-val">@Html.DisplayFor(m => m.CustCity)</span></div>
+            <div class="info-row"><span class="info-key">Governorate</span><span class="info-val">@Html.DisplayFor(m => m.CustProv)</span></div>
+            <div class="info-row"><span class="info-key">Postal Code</span><span class="info-val">@Html.DisplayFor(m => m.CustPostal)</span></div>
+            <div class="info-row"><span class="info-key">Country</span><span class="info-val">@Html.DisplayFor(m => m.CustCountry)</span></div>
+
+            <p class="info-section-label">Contact</p>
+            <div class="info-row"><span class="info-key">Home Phone</span><span class="info-val">@Html.DisplayFor(m => m.CustHomePhone)</span></div>
+            <div class="info-row"><span class="info-key">Business Phone</span><span class="info-val">@Html.DisplayFor(m => m.CustBusPhone)</span></div>
+            <div class="info-row"><span class="info-key">Assigned Agent</span><span class="info-val">@Html.DisplayFor(m => m.Agent.AgentId)</span></div>
+        </div>
+        <div class="card-footer-bar">
+            <a asp-action="Edit" asp-route-id="@Model.CustomerId" class="btn-gold">Edit Customer</a>
+            <a asp-action="Index" class="btn-ghost">← Back to List</a>
+        </div>
+    </div>
+</div>

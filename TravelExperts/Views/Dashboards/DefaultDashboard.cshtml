@@ -1,0 +1,408 @@
+﻿@model TravelExperts.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: #060a0d;
+        font-family: 'DM Sans', sans-serif;
+        color: #e2e8f0;
+        min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .dash-hero {
+        position: relative;
+        min-height: 260px;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 64px 52px;
+        overflow: hidden;
+    }
+
+        .dash-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('/images/des.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(.3);
+            z-index: 0;
+        }
+
+        .dash-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(6,10,13,.05), rgba(6,10,13,.92));
+            z-index: 1;
+        }
+
+    .dash-hero-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .dash-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .dash-hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.08;
+        margin-bottom: 8px;
+    }
+
+        .dash-hero-title span {
+            color: #d4af37;
+        }
+
+    .dash-hero-sub {
+        font-size: 14px;
+        color: rgba(255,255,255,.38);
+        font-weight: 300;
+    }
+
+    .gold-divider {
+        height: 1px;
+        background: linear-gradient(to right, transparent, rgba(212,175,55,.35), transparent);
+        margin: 0 64px;
+    }
+
+    /* ── STATS ── */
+    .stats-section {
+        background: #060a0d;
+        padding: 60px 64px 40px;
+    }
+
+    .section-eyebrow {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 10px;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+        font-weight: 700;
+        color: #f0ece4;
+        margin-bottom: 36px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .stat-card {
+        background: #0b1117;
+        border: 1px solid rgba(212,175,55,.12);
+        border-radius: 16px;
+        padding: 32px 28px;
+        position: relative;
+        overflow: hidden;
+        transition: transform .35s cubic-bezier(.25,.46,.45,.94), border-color .35s, box-shadow .35s;
+        cursor: default;
+    }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212,175,55,.06) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity .35s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212,175,55,.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(212,175,55,.07);
+        }
+
+            .stat-card:hover::before {
+                opacity: 1;
+            }
+
+    .stat-icon {
+        font-size: 28px;
+        margin-bottom: 16px;
+        display: block;
+    }
+
+    .stat-label {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: rgba(212,175,55,.65);
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .stat-number {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.6rem;
+        font-weight: 900;
+        color: #f0ece4;
+        line-height: 1;
+    }
+
+    .stat-card .stat-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        width: 40%;
+        background: linear-gradient(to right, #d4af37, transparent);
+        opacity: .5;
+    }
+
+    /* ── CHARTS ── */
+    .charts-section {
+        background: #060a0d;
+        padding: 20px 64px 80px;
+    }
+
+    .charts-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+
+    .chart-card {
+        background: #0b1117;
+        border: 1px solid rgba(212,175,55,.1);
+        border-radius: 16px;
+        padding: 32px 28px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.4);
+    }
+
+    .chart-card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #f0ece4;
+        margin-bottom: 4px;
+    }
+
+    .chart-card-sub {
+        font-size: 12px;
+        color: rgba(226,232,240,.3);
+        font-weight: 300;
+        margin-bottom: 24px;
+        letter-spacing: .5px;
+    }
+
+    .chart-wrap {
+        position: relative;
+        width: 100%;
+    }
+
+    /* ── RESPONSIVE ── */
+    @@media (max-width: 900px) {
+        .dash-hero {
+            padding: 0 24px 40px;
+        }
+
+        .gold-divider {
+            margin: 0 24px;
+        }
+
+        .stats-section {
+            padding: 48px 24px 32px;
+        }
+
+        .charts-section {
+            padding: 20px 24px 60px;
+        }
+
+        .charts-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- ── HERO ── -->
+<div class="dash-hero">
+    <div class="dash-hero-text">
+        <span class="dash-eyebrow">✦ Admin Control Centre</span>
+        <h1 class="dash-hero-title">Travel Experts <span>Dashboard</span></h1>
+        <p class="dash-hero-sub">Real-time overview of your agency's performance</p>
+    </div>
+</div>
+<div class="gold-divider"></div>
+
+<!-- ── STAT CARDS ── -->
+<section class="stats-section">
+    <p class="section-eyebrow">✦ Key Metrics</p>
+    <h2 class="section-title">At a Glance</h2>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-icon">👥</span>
+            <span class="stat-label">Total Customers</span>
+            <div class="stat-number">@Model.TotalCustomers</div>
+            <div class="stat-bar"></div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🗓️</span>
+            <span class="stat-label">Total Bookings</span>
+            <div class="stat-number">@Model.TotalBookings</div>
+            <div class="stat-bar"></div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">✈️</span>
+            <span class="stat-label">Total Packages</span>
+            <div class="stat-number">@Model.TotalPackages</div>
+            <div class="stat-bar"></div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🧳</span>
+            <span class="stat-label">Total Agents</span>
+            <div class="stat-number">@Model.TotalAgents</div>
+            <div class="stat-bar"></div>
+        </div>
+    </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ── CHARTS ── -->
+<section class="charts-section">
+    <p class="section-eyebrow" style="margin-top:40px;">✦ Analytics</p>
+    <h2 class="section-title">Performance Charts</h2>
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-card-title">Bookings by Destination</div>
+            <div class="chart-card-sub">Distribution across all travel packages</div>
+            <div class="chart-wrap">
+                <canvas id="bookingDestChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-card-title">New Customers per Month</div>
+            <div class="chart-card-sub">Monthly customer acquisition trend</div>
+            <div class="chart-wrap">
+                <canvas id="newCustomersChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const GOLD = '#d4af37';
+    const GOLD_DIM = 'rgba(212,175,55,0.18)';
+    const TEXT = 'rgba(226,232,240,0.65)';
+    const GRID = 'rgba(255,255,255,0.06)';
+
+    const chartDefaults = {
+        plugins: {
+            legend: {
+                labels: {
+                    color: TEXT,
+                    font: { size: 13, family: "'DM Sans', sans-serif" },
+                    padding: 16,
+                    usePointStyle: true,
+                    pointStyleWidth: 10
+                }
+            }
+        }
+    };
+
+    window.onload = function () {
+        // ── Doughnut ──
+        const bookingDestCtx = document.getElementById('bookingDestChart');
+        if (bookingDestCtx) {
+            new Chart(bookingDestCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(Model.BookingsByDestination.Keys)),
+                    datasets: [{
+                        data: @Html.Raw(Json.Serialize(Model.BookingsByDestination.Values)),
+                        backgroundColor: [
+                            'rgba(212,175,55,0.85)',
+                            'rgba(100,160,255,0.75)',
+                            'rgba(255,107,107,0.75)',
+                            'rgba(75,192,192,0.75)',
+                            'rgba(153,102,255,0.75)'
+                        ],
+                        borderColor: '#0b1117',
+                        borderWidth: 3,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    cutout: '68%',
+                    plugins: {
+                        legend: chartDefaults.plugins.legend
+                    }
+                }
+            });
+        }
+
+        // ── Line ──
+        const newCustCtx = document.getElementById('newCustomersChart');
+        if (newCustCtx) {
+            new Chart(newCustCtx, {
+                type: 'line',
+                data: {
+                    labels: @Html.Raw(Json.Serialize(Model.Months)),
+                    datasets: [{
+                        label: 'New Customers',
+                        data: @Html.Raw(Json.Serialize(Model.NewCustomersPerMonth)),
+                        borderColor: GOLD,
+                        backgroundColor: 'rgba(212,175,55,0.08)',
+                        pointBackgroundColor: GOLD,
+                        pointBorderColor: '#0b1117',
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: chartDefaults.plugins.legend
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: TEXT, font: { size: 12, family: "'DM Sans', sans-serif" } },
+                            grid: { color: GRID }
+                        },
+                        y: {
+                            ticks: { color: TEXT, font: { size: 12, family: "'DM Sans', sans-serif" } },
+                            grid: { color: GRID }
+                        }
+                    }
+                }
+            });
+        }
+    };
+</script>

@@ -1,0 +1,231 @@
+﻿@model TravelExperts.Repository.Domain.Agents
+@{
+    ViewData["Title"] = "Delete Agent";
+}
+
+<style>
+    .agent-hero::before {
+        background-image: url('/images/pak.png');
+    }
+
+    .agent-hero {
+        position: relative;
+        min-height: 200px;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 64px 40px;
+        overflow: hidden;
+    }
+
+        .agent-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(.35);
+            z-index: 0;
+        }
+
+        .agent-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,rgba(6,10,13,.15),rgba(6,10,13,.92));
+            z-index: 1;
+        }
+
+    .agent-hero-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .agent-eyebrow {
+        font-size: 11px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #e07070;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .agent-hero-title {
+        font-family: 'Playfair Display',serif;
+        font-size: clamp(2rem,4vw,3rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+    }
+
+        .agent-hero-title span {
+            color: #e07070;
+        }
+
+    .gold-divider {
+        height: 1px;
+        background: linear-gradient(to right,transparent,rgba(192,57,43,.3),transparent);
+        margin: 0 64px;
+    }
+
+    .agent-section {
+        background: #060a0d;
+        padding: 60px 24px 80px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .agent-card {
+        background: #0b1117;
+        border: 1px solid rgba(192,57,43,.2);
+        border-radius: 18px;
+        padding: 44px 48px;
+        width: 100%;
+        max-width: 560px;
+        box-shadow: 0 32px 80px rgba(0,0,0,.5);
+    }
+
+    .agent-card-title {
+        font-family: 'Playfair Display',serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #f0ece4;
+        text-align: center;
+        margin-bottom: 6px;
+    }
+
+    .agent-card-warn {
+        font-size: 13px;
+        color: rgba(255,140,140,.55);
+        text-align: center;
+        margin-bottom: 32px;
+        font-weight: 300;
+    }
+
+    /* Info rows */
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255,255,255,.04);
+        gap: 16px;
+    }
+
+        .info-row:last-of-type {
+            border-bottom: none;
+        }
+
+    .info-key {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(226,232,240,.28);
+        min-width: 150px;
+        flex-shrink: 0;
+        padding-top: 2px;
+    }
+
+    .info-val {
+        font-size: 14px;
+        color: #e2e8f0;
+        font-weight: 300;
+    }
+
+    /* Buttons */
+    .del-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .btn-del {
+        flex: 1;
+        background: linear-gradient(135deg,#c0392b 0%,#922b21 100%);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 13px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: all .3s;
+        font-family: 'DM Sans',sans-serif;
+    }
+
+        .btn-del:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(192,57,43,.35);
+        }
+
+    .btn-cancel {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,.1);
+        color: rgba(226,232,240,.5);
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: .5px;
+        padding: 13px;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: all .3s;
+        font-family: 'DM Sans',sans-serif;
+    }
+
+        .btn-cancel:hover {
+            border-color: rgba(255,255,255,.2);
+            color: rgba(226,232,240,.8);
+        }
+
+    @@media(max-width:768px) {
+        .agent-hero {
+            padding: 0 24px 36px;
+        }
+
+        .gold-divider {
+            margin: 0 24px;
+        }
+
+        .agent-card {
+            padding: 28px 20px;
+        }
+
+        .del-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="agent-hero">
+    <div class="agent-hero-text">
+        <span class="agent-eyebrow">⚠ Irreversible Action</span>
+        <h1 class="agent-hero-title">Delete <span>Agent</span></h1>
+    </div>
+</div>
+<div class="gold-divider"></div>
+
+<div class="agent-section">
+    <div class="agent-card">
+        <h2 class="agent-card-title">Confirm Deletion</h2>
+        <p class="agent-card-warn">Are you sure you want to permanently delete this agent?</p>
+
+        <div class="info-row"><span class="info-key">First Name</span><span class="info-val">@Html.DisplayFor(m => m.AgtFirstName)</span></div>
+        <div class="info-row"><span class="info-key">Last Name</span><span class="info-val">@Html.DisplayFor(m => m.AgtLastName)</span></div>
+        <div class="info-row"><span class="info-key">Phone</span><span class="info-val">@Html.DisplayFor(m => m.AgtBusPhone)</span></div>
+        <div class="info-row"><span class="info-key">Email</span><span class="info-val">@Html.DisplayFor(m => m.AgtEmail)</span></div>
+        <div class="info-row"><span class="info-key">Position</span><span class="info-val">@Html.DisplayFor(m => m.AgtPosition)</span></div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="AgentId" />
+            <div class="del-actions">
+                <button type="submit" class="btn-del">Yes, Delete</button>
+                <a asp-action="Index" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
